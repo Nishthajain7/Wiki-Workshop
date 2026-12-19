@@ -1,66 +1,112 @@
-# Article Explorer: Codex UI Workshop Challenge
+# Article Explorer: Codex UI Workshop
 
-**Timebox: 15 minutes**
+**Suggested time: 60–90 minutes**
 
-## Problem statement
+## The brief
 
-Article Explorer works, but its interface needs a clearer visual hierarchy, more consistent controls, and a better experience across screen sizes. Improve a focused part of the interface using Wikimedia Codex while keeping the application functional.
+Turn Article Explorer into a cohesive, accessible knowledge-browsing experience using Wikimedia Codex. This is a small product-design and implementation exercise, not a component-swap checklist: make the interface feel like one system, use Codex patterns appropriately, and keep every control connected to working React behavior.
 
-## Task requirements
+The starter is a working React application with local article data, search, topic filters, article details, and bookmarks. The Codex stylesheet, Wikimedia UI theme, and Tailwind token aliases are already configured. Your job is to learn how those pieces fit together and extend the experience deliberately.
 
-Make focused improvements to the existing React application:
+## Learning goals
 
-1. Replace at least two custom UI elements with appropriate **Codex CSS-only components**. Use the documented markup and classes for each component.
-2. Apply at least three Codex design tokens to relevant styles. Choose from areas such as color, typography, spacing, borders, and shadows.
-3. Improve typography and visual hierarchy so article titles, descriptions, metadata, and actions are easier to scan.
-4. Make buttons, inputs, and other interactive elements feel consistent.
-5. Improve spacing and alignment between the page sections and article cards.
-6. Make the layout usable on both narrow and wide screens.
-7. Check keyboard navigation and provide visible focus states.
-8. Preserve existing behavior: search, category filtering, article details, and bookmarks must continue to work.
+- Tell the difference between Codex's Vue components and CSS-only markup.
+- Build CSS-only components with semantic HTML and React-managed behavior.
+- Choose design tokens instead of scattering literal colors, spacing, and typography values.
+- Compose controls into a responsive interface with keyboard and assistive-technology support.
+- Explain a design decision using Codex documentation.
+
+## Workshop path
+
+### 1. Explore the foundation (10 minutes)
+
+Run the app and trace one interaction from JSX to CSS:
+
+- Find where the Codex stylesheet and theme are imported.
+- Follow a button or input from its React component to its Codex class and styles.
+- Inspect `tailwind.config.js` and identify which utilities resolve to Codex variables.
+- In the component catalogue, check whether a component has a CSS-only version before using it. CSS styles appearance; they do not supply Vue behavior.
+
+### 2. Establish a token system (15 minutes)
+
+Audit the interface for one-off visual values and improve the system:
+
+- Use at least **eight Codex tokens** across color, typography, spacing, and borders or shadows.
+- Apply tokens to shared page structure as well as article cards; avoid a handful of tokenized controls surrounded by unrelated styling.
+- Use direct CSS variables or the configured Tailwind aliases, and keep responsive values intentional.
+- Keep contrast and hierarchy clear in default, hover, selected, disabled, and focus states.
+
+### 3. Compose CSS-only controls (20 minutes)
+
+Use at least **three documented CSS-only Codex components**, including:
+
+- **Button** for primary and secondary actions.
+- **Checkbox** for the saved-only filter.
+- **Select** for article sorting.
+
+You may also improve the search field with documented TextInput or SearchInput markup. Preserve native semantics, labels, and accessible names. Do not copy Vue component templates into React or invent classes that are not in the component's CSS-only documentation.
+
+### 4. Connect the product behavior (15 minutes)
+
+Implement or refine a useful browsing workflow:
+
+- Search article titles and descriptions.
+- Combine search, category, and saved-only filters.
+- Sort the current results by newest, oldest, or title.
+- Provide a clear way to remove active filters without losing unrelated state.
+- Keep article details and bookmark actions working from both cards and the dialog.
+- Give loading, failure, and no-results states a clear explanation and next step.
+
+### 5. Verify the experience (10–20 minutes)
+
+- Check narrow mobile, tablet, and wide desktop layouts.
+- Complete the main workflow with keyboard only; confirm focus remains visible.
+- Check labels, pressed/checked states, live result announcements, and dialog closing.
+- Respect `prefers-reduced-motion` if adding motion.
+- Run `npm run build` and fix any issues introduced by the work.
+- Share one Codex component decision and one token decision, with links to the relevant guidance.
+
+## Definition of done
+
+- [ ] At least three CSS-only Codex components use their documented markup.
+- [ ] At least eight design tokens span four token families.
+- [ ] Search, categories, saved-only filtering, sorting, article details, and bookmarks work together.
+- [ ] Loading, error, and empty states remain usable.
+- [ ] Responsive layout and keyboard focus have been checked.
+- [ ] `npm run build` succeeds.
+- [ ] A short handoff explains the component and token choices.
 
 ## Constraints
 
-- Keep the React + Vite + JavaScript + Tailwind CSS stack.
-- Use Codex CSS-only markup in React; use `className` for JSX classes.
-- Do **not** import or render Codex Vue components such as `CdxButton` in React.
-- Keep the current article data and application features; do not add an external API.
-- Work within the 15-minute timebox. Prioritize a small, complete improvement over a full redesign.
-- Do not add a new UI framework or replace the existing application.
+- Keep React, Vite, JavaScript, and Tailwind CSS.
+- Do not add a UI framework, external API, or new article data source.
+- Do not import or render Codex Vue components in React.
+- Use native HTML semantics and keep behavior in React.
+- Prefer Codex tokens and documented CSS-only markup over one-off imitation styles.
 
-## Official Codex documentation
+## Suggested review rubric (100 points)
 
-- [Codex documentation](https://doc.wikimedia.org/codex/main/)
-- [Developing with Codex: npm packages, CSS-only components, and design tokens](https://doc.wikimedia.org/codex/main/using-codex/developing.html)
-- [Component catalogue and Vue vs. CSS-only components](https://doc.wikimedia.org/codex/main/components/overview.html)
-- [Button: CSS-only markup and supported variants](https://doc.wikimedia.org/codex/main/components/demos/button.html#css-only-version)
-- [Checkbox: CSS-only markup](https://doc.wikimedia.org/codex/main/components/demos/checkbox.html#css-only-version)
-- [Design tokens overview](https://doc.wikimedia.org/codex/main/design-tokens/overview.html)
-- [Color tokens](https://doc.wikimedia.org/codex/main/design-tokens/color.html)
-- [Font tokens](https://doc.wikimedia.org/codex/main/design-tokens/font.html)
-- [Spacing tokens](https://doc.wikimedia.org/codex/main/design-tokens/spacing.html)
-- [Border tokens](https://doc.wikimedia.org/codex/main/design-tokens/border.html)
+| Area | Points | Evidence |
+| --- | ---: | --- |
+| Codex component use | 25 | Correct CSS-only markup, variants, and semantics |
+| Token consistency | 20 | Useful tokens across the system, not just isolated controls |
+| Behavior | 20 | Combined filters, sorting, bookmarks, details, and states |
+| Accessibility | 20 | Labels, keyboard flow, focus, announcements, and dialog |
+| Responsive design and explanation | 15 | Layout at multiple widths and a documented design rationale |
 
-Check the individual component page for a **CSS-only version** before using it. Codex components are not all available as CSS-only markup.
+## Stretch goals
 
-## Expected deliverables
+- Add a reusable Codex-styled field pattern for labels, descriptions, and validation.
+- Add persistent bookmarks with a clear fallback when browser storage is unavailable.
+- Compare a second Codex theme or language direction without hard-coding component colors.
+- Add focused tests for filter composition, sort order, or dialog interactions.
 
-- Updated React/CSS files with at least two Codex CSS-only components and three or more Codex tokens in use.
-- A responsive interface with clearer hierarchy and consistent interactive controls.
-- Existing search, filters, article details, and bookmarks still working.
-- A short handoff listing the Codex components and tokens used, plus any functionality you verified.
+## Codex references
 
-Run the app with:
-
-```bash
-npm run dev
-```
-
-## Bonus challenges
-
-- Check color contrast and improve it where needed.
-- Verify that all actions can be reached and operated with a keyboard.
-- Add accessible names or descriptions where an icon or control needs more context.
-- Check the layout at an extra-small mobile width and a wide desktop width.
-- Respect the user's reduced-motion preference if you introduce motion.
-- Explain one design decision by linking it to a relevant Codex guideline.
+- [Developing with Codex](https://doc.wikimedia.org/codex/main/using-codex/developing.html)
+- [Component catalogue](https://doc.wikimedia.org/codex/main/components/overview.html)
+- [Button CSS-only version](https://doc.wikimedia.org/codex/main/components/demos/button.html#css-only-version)
+- [Checkbox CSS-only version](https://doc.wikimedia.org/codex/main/components/demos/checkbox.html#css-only-version)
+- [Select CSS-only version](https://doc.wikimedia.org/codex/main/components/demos/select.html#css-only-version)
+- [Design tokens](https://doc.wikimedia.org/codex/main/design-tokens/overview.html)
+- [Color](https://doc.wikimedia.org/codex/main/design-tokens/color.html) · [Font](https://doc.wikimedia.org/codex/main/design-tokens/font.html) · [Spacing](https://doc.wikimedia.org/codex/main/design-tokens/spacing.html) · [Border](https://doc.wikimedia.org/codex/main/design-tokens/border.html)
